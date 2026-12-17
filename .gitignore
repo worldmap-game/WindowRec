@@ -1,0 +1,4 @@
+build/
+*.log
+.tcc-reset-done
+.DS_Store

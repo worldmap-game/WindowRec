@@ -1,0 +1,20 @@
+# WindowRec - LLM Agent Instructions
+
+> Lightweight macOS menu bar screen recorder: captures one window (or a region) together with that app's audio. Hotkeys, a light mode for sharing, and self-update from GitHub Releases.
+
+## Key Constraints for Agents
+- macOS 13+ only for `install.sh`. On Windows, see the "Windows" section of README.md (uses wcap).
+- Do NOT invoke `git`, `swiftc`, or `xcode-select --install` on user machines; `install.sh` fetches a prebuilt Universal (`arm64` + `x86_64`) `WindowRec.app` from GitHub Releases.
+- You cannot grant the "Screen & System Audio Recording" permission; the user must allow it in System Settings on first launch, then choose 「WindowRecを再起動」 from the menu bar icon.
+
+## Install / Update
+```bash
+curl -fsSL https://raw.githubusercontent.com/worldmap-game/WindowRec/main/install.sh | bash
+```
+- Installs to `~/Applications/WindowRec.app` and launches it. Add `-s -- --no-open` to skip launching.
+- Re-running the command updates to the latest release.
+
+## Usage
+- Ctrl+Option+Cmd+R: record / stop the frontmost window (with that app's audio only)
+- Ctrl+Option+Cmd+A: select a region, then record / stop
+- Recordings: `~/Movies/WindowRec/*.mp4`
